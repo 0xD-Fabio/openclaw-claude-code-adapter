@@ -1,4 +1,4 @@
-# Claude Code Adapter
+# Claude Code Adapter for Openclaw
 
 Routes OpenClaw agent requests through Claude Code — so your agents get full tool use, file editing, and multi-step reasoning via an OpenAI-compatible HTTP server backed by the `claude` CLI.
 
