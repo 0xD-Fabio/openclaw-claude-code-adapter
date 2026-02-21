@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+echo "launchctl-stub: $*" >> /tmp/launchctl-calls.log
+exit 0

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Stub curl: health endpoint returns failure so setup.sh warns and moves on
+exit 1

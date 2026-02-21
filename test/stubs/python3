@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Delegate to real python3 for everything except "python3 -m venv",
+# which is stubbed to avoid a slow/unreliable pip install during tests.
+
+REAL_PYTHON=$(PATH=/usr/local/bin:/usr/bin:/bin command -v python3 2>/dev/null || true)
+
+if [[ "$1" == "-m" && "$2" == "venv" ]]; then
+    VENV_DIR="${3:-/tmp/venv}"
+    mkdir -p "$VENV_DIR/bin"
+    # Stub pip: exits 0 without doing anything
+    cat > "$VENV_DIR/bin/pip" << 'PIPEOF'
+#!/usr/bin/env bash
+exit 0
+PIPEOF
+    chmod +x "$VENV_DIR/bin/pip"
+    # Point venv python at the real python3
+    if [[ -n "$REAL_PYTHON" ]]; then
+        ln -sf "$REAL_PYTHON" "$VENV_DIR/bin/python"
+    else
+        cp "$0" "$VENV_DIR/bin/python"
+    fi
+    exit 0
+fi
+
+# Everything else: delegate to real python3
+if [[ -n "$REAL_PYTHON" ]]; then
+    exec "$REAL_PYTHON" "$@"
+else
+    echo "python3 stub: real python3 not found" >&2
+    exit 1
+fi

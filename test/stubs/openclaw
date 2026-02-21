@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+case "$*" in
+  "--version")
+    echo "openclaw 2.0.0-stub" ;;
+  "config get --json agents.defaults.model")
+    echo '"anthropic/claude-opus-4-5"' ;;
+  "config get --json agents.defaults.models")
+    echo 'null' ;;
+  "config set"*)
+    echo "ok" ;;
+  *)
+    echo "openclaw-stub: unhandled: $*" >&2 ;;
+esac
