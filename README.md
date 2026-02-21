@@ -10,14 +10,14 @@ Works on **macOS** and **Linux (Ubuntu 22.04+)**.
 
 ## Before you start
 
-- ✅ **OpenClaw** installed and running ([get it here](https://github.com/openclaw))
+- ✅ **OpenClaw** installed and running ([get it here](https://github.com/openclaw/openclaw))
 - ✅ **Python 3.11+** ([download](https://www.python.org/downloads/))
 - ✅ **Node.js 20+** ([download](https://nodejs.org/))
 - ✅ **Claude Code** — install and authenticate:
   ```bash
   npm install -g @anthropic-ai/claude-code
   ```
-  Then either set `ANTHROPIC_API_KEY` in your environment, or run `claude login` (Claude Max subscription).
+  Then either set `ANTHROPIC_API_KEY` in your environment, or run `claude login` (works with any Claude plan, but a Claude Max subscription is advised).
 
 ---
 
